@@ -9,6 +9,10 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+      packages: read
 
     steps:
       - uses: actions/checkout@main
@@ -39,6 +43,12 @@ jobs:
         run: |
           dotnet pack "src/Toletus.LiteNet3/Toletus.LiteNet3.csproj" --configuration Release /p:PackageVersion=${{ env.version }}  #-beta
 
+      - name: NuGet login (Trusted Publishing)
+        id: nuget-login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
       - name: Publish Toletus.LiteNet3 on Nuget
         run: |
-          dotnet nuget push "src/Toletus.LiteNet3/bin/Release/*.nupkg" -s https://api.nuget.org/v3/index.json -k ${{ secrets.NUGET_API_KEY }}
+          dotnet nuget push "src/Toletus.LiteNet3/bin/Release/*.nupkg" -s https://api.nuget.org/v3/index.json -k ${{ steps.nuget-login.outputs.NUGET_API_KEY }}
