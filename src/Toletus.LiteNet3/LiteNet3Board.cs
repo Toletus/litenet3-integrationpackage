@@ -135,6 +135,21 @@ public class LiteNet3Board : LiteNet3BoardBase
         Send(new FlowUpdate(inverted, @in, @out, frontWait, pictoWaitIn, pictoWaitOut));
     }
 
+    /// <param name="frontDenied">
+    /// Cor da barra e do teclado no "não liberado", hex <c>RRGGBB</c> (ex.: <c>FF0000</c>). Nula mantém a da placa.
+    /// </param>
+    public void SetFlow(
+        bool inverted,
+        string @in,
+        string @out,
+        string frontWait,
+        int pictoWaitIn,
+        int pictoWaitOut,
+        string? frontDenied)
+    {
+        Send(new FlowUpdate(inverted, @in, @out, frontWait, pictoWaitIn, pictoWaitOut, frontDenied));
+    }
+
     public void SetIpConfigurartion(string ip, string mask, string gateway)
     {
         Send(EthernetUpdateFactory.CreateWithIpConfiguration(ip, mask, gateway));
